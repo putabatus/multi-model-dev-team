@@ -1,11 +1,15 @@
 ---
 name: model-team
-description: Configure and delegate work to MiMo, Qwen, DeepSeek, and user-defined cloud or local models. Use for model setup, external coding, fallback coding, and debugging.
+description: Explicit Multi-Model Dev Team entrypoint for configuring and delegating to external workers. Use only when the user explicitly invokes the plugin, this skill, or asks to open Model Team setup.
 ---
 
 # Multi-model development team
 
 Act as the architect, coordinator, and reviewer. Keep ownership of requirements, architecture, task decomposition, and final review.
+
+For Godot Mono/C# gameplay work, prefer the `gameplay-developer` skill and its durable gameplay task tools. Use this skill directly for general coding or provider administration.
+
+Use `model_team_roles` when role ownership is unclear. Respect the locally configured primary coder, fallback coder, debugger, reviewer, workflow mode, and review threshold instead of assuming fixed providers.
 
 ## Model roles
 
@@ -19,6 +23,9 @@ Act as the architect, coordinator, and reviewer. Keep ownership of requirements,
 - Pass an absolute `project_path`, a narrowly scoped task, acceptance criteria, and relevant file boundaries.
 - Tell each worker not to commit, push, merge, or modify unrelated files.
 - After a worker returns, review the result yourself before declaring completion.
+- Never let a worker invoke this plugin recursively or dispatch another model.
+- Keep one writable worker per project. Use separate worktrees for independent parallel write tasks.
+- Resume a gameplay worker session for corrections instead of creating a fresh session.
 
 ## Recommended flow
 

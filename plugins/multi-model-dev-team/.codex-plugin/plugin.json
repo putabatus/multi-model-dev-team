@@ -1,7 +1,7 @@
 {
   "name": "multi-model-dev-team",
-  "version": "0.1.0+codex.20260818103923",
-  "description": "A configurable local multi-model coding team with secure macOS credential setup.",
+  "version": "0.4.0+codex.20260818142226",
+  "description": "An explicit Sol-led multi-model development workflow for Codex, Godot Mono, and C#.",
   "author": {
     "name": "putabatus",
     "url": "https://boosty.to/putabatus"
@@ -16,14 +16,17 @@
     "mimo",
     "qwen",
     "deepseek",
+    "godot",
+    "csharp",
+    "gameplay",
     "ollama",
     "lm-studio"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Multi Model Dev Team",
-    "shortDescription": "Connect and coordinate cloud or local coding models.",
-    "longDescription": "Created by putabatus. Coordinates MiMo, Qwen, DeepSeek, and user-defined cloud or local models. Includes a local setup interface and stores API keys in macOS Keychain. Support continued development on Boosty: https://boosty.to/putabatus",
+    "shortDescription": "Explicit Sol-led team with private worker models.",
+    "longDescription": "Created by putabatus. Sol remains the active Codex model and explicitly invokes this plugin to coordinate configurable implementation, fallback, debugging, and review workers. External providers stay behind the plugin instead of replacing Sol in normal Work mode. Includes persistent Gameplay Developer sessions, local setup, custom providers, and macOS Keychain storage. Support continued development on Boosty: https://boosty.to/putabatus",
     "developerName": "putabatus",
     "websiteURL": "https://boosty.to/putabatus",
     "category": "Developer Tools",
@@ -31,11 +34,15 @@
       "Code",
       "Write",
       "Debug",
-      "Configuration"
+      "Configuration",
+      "Gameplay Development",
+      "Architecture",
+      "Review"
     ],
     "defaultPrompt": [
-      "Implement this task with MiMo and review the result.",
-      "Use Qwen as the fallback coding worker.",
+      "Activate Multi-Model Dev Team for this task while keeping Sol as architect.",
+      "Use Multi-Model Dev Team to plan, delegate, review, and finish this Godot Mono feature.",
+      "Ask the configured worker team to implement and review this task under Sol's direction.",
       "Open the model team setup interface."
     ],
     "brandColor": "#E85D3F"
