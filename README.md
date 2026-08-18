@@ -1,144 +1,97 @@
-# Multi-Model Dev Team for Codex
+# Sol Dev Team for ChatGPT and Codex
 
-Multi-Model Dev Team превращает Codex в управляемую команду разработки: Sol отвечает за архитектуру и приёмку, а модели для программирования, резерва, диагностики и ревью назначаются пользователем.
-
-Версия 0.3 добавляет удобную настройку ролей и выбираемый режим **Gameplay Developer** для Godot Mono/C# с сохраняемыми задачами и сессиями.
-
-Начиная с версии 0.4, Sol остаётся обычной основной моделью Codex. MiMo, Qwen, DeepSeek и пользовательские провайдеры скрыты за плагином и не заменяют Sol в режиме «Работа».
-
-Чтобы включить команду для конкретной задачи, выберите **Multi-Model Dev Team** в разделе плагинов или явно вызовите `$multi-model-dev-team`. После активации Sol остаётся архитектором, использует навыки плагина и делегирует ограниченные задачи настроенным рабочим моделям.
-
-## Настройка ролей
-
-Напишите в Codex: `Открой настройки Model Team`.
-
-В локальном интерфейсе можно назначить, какая модель отвечает за каждую часть работы:
-
-- **Архитектор** — Sol; анализирует задачу, задаёт архитектуру и принимает итоговое решение.
-- **Основной программист** — MiMo, Qwen, DeepSeek или пользовательский провайдер.
-- **Резервный программист** — продолжает задачу при ручном переключении или техническом сбое основной модели.
-- **Отладчик** — ищет первопричину сложных ошибок.
-- **Ревьюер** — независимо проверяет реализацию перед завершением задачи.
-
-Там же задаются режим работы по умолчанию, порог обязательного ревью и автоматический переход на резервную модель. Пользовательские OpenAI-compatible и локальные провайдеры после добавления сразу появляются в списках ролей. API-ключи сохраняются только в macOS Keychain.
-
-## Gameplay Developer
-
-Режим предназначен для:
-
-- игровых механик и систем;
-- фабричной симуляции, конвейеров, машин и логистики;
-- Godot Mono и C#;
-- исправления игровых ошибок;
-- сохранений и миграций;
-- игрового UI;
-- рефакторинга и производительности.
-
-Рабочий процесс:
+Sol Dev Team превращает один запрос в управляемый цикл разработки без внешних моделей и API-ключей:
 
 ```text
-Sol: требования и архитектура
+Главный Sol: требования, архитектура и решения
         ↓
-MiMo: реализация в сохраняемой сессии
+Sol Coder: ограниченная реализация
         ↓
-Sol: проверка спецификации
+Sol Debugger: только если причина ошибки не доказана
         ↓
-DeepSeek: независимое ревью при необходимости
+Sol Reviewer: независимая read-only проверка
         ↓
-MiMo: подтверждённые исправления в прежней сессии
-        ↓
-Sol: финальная приёмка
+Главный Sol: подтверждённые исправления и приёмка
 ```
 
-Чтобы запустить режим, выберите skill `Gameplay Developer` или напишите:
+Плагин использует нативные подагенты ChatGPT/Codex. Для делегированных ролей он запрашивает `gpt-5.6-sol`, когда поверхность позволяет закрепить модель. Если закрепление недоступно, используется только доступная модель семейства Sol с явным сообщением о подмене; плагин не выдаёт другую модель за Sol. Внешние провайдеры, локальный MCP-сервер и настройка API-ключей удалены.
 
-```text
-Используй Gameplay Developer для реализации этой механики в Godot Mono.
-```
+## Зачем нужен буфер
 
-## Возможности
+Главный чат хранит требования и решения. Шумные логи, результаты проверок и промежуточные отчёты остаются в отдельных agent threads. Компактное состояние задачи сохраняется вне репозитория в пользовательском каталоге Codex. При повторном исправлении плагин продолжает уже созданного Sol Coder вместо запуска нового агента и пересылки всей истории.
 
-- MiMo как основной coding worker.
-- Qwen как резервный coding worker.
-- DeepSeek для root-cause диагностики и read-only ревью.
-- Сохраняемые Gameplay Task и продолжение сессий между исправлениями.
-- Отдельные процессы для features, bugs, systems, refactoring, saves и performance.
-- Godot Mono/C# guardrails.
-- Проверка фабричной симуляции, стабильных IDs и fixed-tick логики.
-- Проверка совместимости сохранений.
-- Один writable worker на рабочую папку.
-- Собственные OpenAI-compatible провайдеры.
-- Локальные модели через LM Studio и Ollama.
-- API-ключи только в macOS Keychain.
+Это сокращает повторную передачу контекста, но не является обещанием фиксированной экономии токенов: фактический расход зависит от поверхности ChatGPT/Codex и сложности задачи.
+
+## Автоматическая маршрутизация
+
+- **Godot / игры** — сцены, gameplay, GDScript, C#, сохранения, симуляция, производительность и игровой UI.
+- **Godot DevTool** — если MCP-сервер `godot-devtool` доступен, плагин использует редактор, runtime bridge, ввод и инспекцию состояния; иначе применяет CLI и проектные тесты.
+- **UI / интерфейсы** — веб-интерфейсы, игровые HUD и меню, адаптивность, доступность и визуальная проверка.
+- **Web** — frontend, backend, API и full-stack с браузерной проверкой.
+- **General** — обычные задачи по коду с тем же циклом архитектуры, реализации и review.
+
+## Review gate
+
+Для нетривиальной реализации запускается новый независимый Sol Reviewer. Он не получает выводы кодера как истину, не изменяет файлы и проверяет:
+
+- соответствие требованиям и границам задачи;
+- корректность и регрессии;
+- архитектуру и сопровождение;
+- безопасность и данные;
+- тесты и фактическую проверку;
+- UI/UX и runtime-поведение, когда они входят в задачу.
+
+После исправлений reviewer повторно проверяет только изменённый участок и открытые findings.
 
 ## Установка
 
-Требуются macOS и установленный Codex.
-
 ```bash
 codex plugin marketplace add putabatus/multi-model-dev-team
-codex plugin add multi-model-dev-team@putabatus-model-team
+codex plugin add sol-dev-team@putabatus-model-team
 ```
 
-После установки полностью перезапустите Codex и откройте новую задачу.
-
-## Настройка моделей
-
-Напишите:
+После установки откройте новую задачу. Навыки могут выбираться автоматически, либо плагин можно вызвать явно:
 
 ```text
-Открой настройки Model Team
+Используй $sol-dev-team и сделай эту задачу полным циклом с независимым review.
 ```
 
-В локальном интерфейсе можно добавить ключи MiMo, Qwen и DeepSeek, подключить OpenAI Responses-compatible API, LM Studio или Ollama. Ключи не записываются в репозиторий или историю чата.
+Для локального Codex один раз установите поставляемые read-only профили debugger и reviewer, указав абсолютный путь к установленному плагину:
 
-## Gameplay-инструменты
+```bash
+python3 /absolute/path/to/sol-dev-team/scripts/install_agent_profiles.py
+```
 
-| Инструмент | Назначение |
-|---|---|
-| `start_gameplay_task` | Создать задачу и запустить MiMo/Qwen |
-| `continue_gameplay_task` | Продолжить сессию подтверждёнными исправлениями |
-| `review_gameplay_task` | Запустить read-only DeepSeek-ревью |
-| `get_gameplay_task` | Получить состояние и отчёты |
-| `list_gameplay_tasks` | Показать задачи проекта |
-| `complete_gameplay_task` | Записать финальное решение Sol |
+Скрипт добавляет `sol_debugger` и `sol_reviewer` в `~/.codex/agents/`, проверяет уже существующие профили побайтово и никогда их не перезаписывает. При конфликте он завершится с ошибкой: такой профиль нельзя считать read-only, пока пользователь не разрешит конфликт вручную. Плагин также проверяет одноимённые project-scoped профили в `.codex/agents/`, которые имеют приоритет над личными. После успешной установки откройте новую задачу Codex. В ChatGPT Work отдельный локальный sandbox недоступен, поэтому плагин дополнительно сравнивает digest проекта до и после каждой поведенчески read-only роли.
 
-Низкоуровневые `mimo_code`, `qwen_code`, `deepseek_debug` и `custom_model_code` сохранены для общих задач и ручного управления.
+Для Godot DevTool установите и настройте его отдельно. Sol Dev Team обнаруживает доступные инструменты во время задачи и не требует жёсткой привязки к одному MCP-серверу.
+
+## Основа и благодарности
+
+Маршрутизация Godot-инструментов и подход с загрузкой только нужной поверхности возможностей основаны на [`Godot DevTool`](https://github.com/wangdiandao/godot-devtool) и его [`SKILL.md`](https://github.com/wangdiandao/godot-devtool/blob/main/skills/godot-devtool/SKILL.md), созданных [wangdiandao](https://github.com/wangdiandao). В частности, Sol Dev Team следует идеям предварительного вызова `get_godot_version`, фильтрованного `get_capabilities` с `includeSchemas: true`, раздельных editor/runtime-маршрутов и проверки поведения в запущенной игре.
+
+Sol Dev Team не включает и не распространяет MCP-сервер Godot DevTool: это отдельный проект, который устанавливается пользователем самостоятельно. Спасибо автору Godot DevTool за основу Godot workflow.
 
 ## Безопасность
 
-- Не вставляйте API-ключи в сообщения Codex.
-- Плагин не содержит ключей автора или пользователей.
-- DeepSeek Gameplay Review работает без изменения файлов.
-- Workers не выполняют `commit`, `push`, `merge`, публикацию или смену ветки.
-- Worker не может рекурсивно запускать других моделей через Model Team.
-- Параллельная запись разрешается только в отдельных Git worktree.
+- Только один writable-агент работает с одной рабочей копией одновременно.
+- В локальном Codex debugger и reviewer получают `sandbox_mode = "read-only"` через устанавливаемые профили. На поверхностях без такого контроля запрет остаётся поведенческим и дополнительно проверяется неизменностью digest проекта.
+- Агенты не выполняют `commit`, `push`, `merge`, публикацию или смену ветки без прямой просьбы пользователя.
+- Буфер принимает только компактную схему и отклоняет распространённые поля и форматы учётных данных, полные чаты, сырые логи и скрытые рассуждения. Автоматический фильтр не заменяет правило: секреты в буфер передавать нельзя.
+- Разрушительные и внешние действия требуют отдельного разрешения.
 
 ## Автор и поддержка
 
 Создано [putabatus](https://github.com/putabatus). Контакт: putabatus@mail.ru.
 
-Поддержать развитие проекта: [Boosty](https://boosty.to/putabatus).
+Поддержать развитие проекта и оставить чаевые: [Boosty](https://boosty.to/putabatus).
+
+## English
+
+Sol Dev Team is a ChatGPT/Codex-native architect, coder, on-demand debugger, and independent reviewer workflow. It routes Godot and game tasks, interfaces and UI, web applications, and general coding to focused skills. A compact local task buffer and continued coder threads reduce repeated context transfer. No external model provider or API key is required.
+
+The Godot tool-routing workflow is based on [Godot DevTool](https://github.com/wangdiandao/godot-devtool) and its [router skill](https://github.com/wangdiandao/godot-devtool/blob/main/skills/godot-devtool/SKILL.md) by [wangdiandao](https://github.com/wangdiandao). Godot DevTool remains a separate dependency and is not bundled with this plugin. Created by [putabatus](https://github.com/putabatus); support the project on [Boosty](https://boosty.to/putabatus).
 
 ## License
 
 [MIT](LICENSE)
-
----
-
-## English
-
-Multi-Model Dev Team coordinates Sol, MiMo, Qwen, DeepSeek, custom OpenAI Responses-compatible providers, LM Studio, and Ollama.
-
-Version 0.4 keeps Sol as the normal active Codex model. MiMo, Qwen, DeepSeek, and custom providers remain private workers behind the explicitly invoked **Multi-Model Dev Team** plugin instead of appearing as replacements for Sol in Work mode. Gameplay tasks preserve worker sessions across correction rounds and include dedicated Godot, factory simulation, save compatibility, and performance skills.
-
-Install:
-
-```bash
-codex plugin marketplace add putabatus/multi-model-dev-team
-codex plugin add multi-model-dev-team@putabatus-model-team
-```
-
-Restart Codex, open a new task, and select `Gameplay Developer` or ask: `Open Model Team setup`.
-
-Support development on [Boosty](https://boosty.to/putabatus).

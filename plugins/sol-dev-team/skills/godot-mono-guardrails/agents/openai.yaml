@@ -1,0 +1,5 @@
+interface:
+  display_name: "Godot C# Guardrails"
+  short_description: "Godot C# lifecycle, threading, scene, and event safety"
+policy:
+  allow_implicit_invocation: false

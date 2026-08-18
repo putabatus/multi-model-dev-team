@@ -1,0 +1,5 @@
+interface:
+  display_name: "Gameplay Performance Review"
+  short_description: "Measured frame, tick, allocation, and scale review"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Gameplay Developer"
+  short_description: "Sol team for game systems and runtime verification"
+  brand_color: "#6D5CE7"
+  default_prompt: "Use $gameplay-developer to build and independently review this game feature."
+policy:
+  allow_implicit_invocation: true

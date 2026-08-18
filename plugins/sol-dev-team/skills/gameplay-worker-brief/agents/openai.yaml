@@ -1,0 +1,5 @@
+interface:
+  display_name: "Gameplay Coder Brief"
+  short_description: "Compact bounded handoff for a persistent Sol coder"
+policy:
+  allow_implicit_invocation: false

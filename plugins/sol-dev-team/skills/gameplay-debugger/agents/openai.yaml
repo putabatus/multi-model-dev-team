@@ -1,0 +1,5 @@
+interface:
+  display_name: "Gameplay Debugger"
+  short_description: "Evidence-first diagnosis for gameplay failures"
+policy:
+  allow_implicit_invocation: false

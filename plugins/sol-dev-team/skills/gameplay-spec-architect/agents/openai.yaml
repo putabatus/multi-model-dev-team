@@ -1,0 +1,5 @@
+interface:
+  display_name: "Gameplay Spec Architect"
+  short_description: "Mechanic rules, ownership, risks, and acceptance"
+policy:
+  allow_implicit_invocation: false

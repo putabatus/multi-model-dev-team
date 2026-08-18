@@ -1,0 +1,7 @@
+interface:
+  display_name: "Sol Dev Team"
+  short_description: "Sol roles for architecture, coding, debugging, review"
+  brand_color: "#10A37F"
+  default_prompt: "Use $sol-dev-team to implement this task with a persistent Sol coder and independent review."
+policy:
+  allow_implicit_invocation: true

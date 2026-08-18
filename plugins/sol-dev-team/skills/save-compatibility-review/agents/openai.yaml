@@ -1,0 +1,5 @@
+interface:
+  display_name: "Save Compatibility Review"
+  short_description: "Schema, migration, stable ID, and recovery checks"
+policy:
+  allow_implicit_invocation: false

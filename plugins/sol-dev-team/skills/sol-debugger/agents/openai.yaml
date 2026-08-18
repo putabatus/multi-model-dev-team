@@ -1,0 +1,7 @@
+interface:
+  display_name: "Sol Debugger"
+  short_description: "Evidence-first root cause analysis by a separate Sol"
+  brand_color: "#F59E0B"
+  default_prompt: "Use $sol-debugger to diagnose this failure before changing code."
+policy:
+  allow_implicit_invocation: true

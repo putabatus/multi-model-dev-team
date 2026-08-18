@@ -1,0 +1,7 @@
+interface:
+  display_name: "Godot Developer"
+  short_description: "Sol team plus optional Godot DevTool runtime control"
+  brand_color: "#478CBF"
+  default_prompt: "Use $godot-developer to implement and runtime-test this Godot task."
+policy:
+  allow_implicit_invocation: true

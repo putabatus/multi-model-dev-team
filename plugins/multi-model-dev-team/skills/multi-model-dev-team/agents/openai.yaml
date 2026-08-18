@@ -1,7 +1,0 @@
-interface:
-  display_name: "Multi-Model Dev Team"
-  short_description: "Sol leads private coding and review workers"
-  brand_color: "#E85D3F"
-  default_prompt: "Use $multi-model-dev-team for this task while keeping Sol as architect and final reviewer."
-policy:
-  allow_implicit_invocation: false

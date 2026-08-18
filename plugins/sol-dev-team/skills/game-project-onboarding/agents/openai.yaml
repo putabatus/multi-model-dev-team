@@ -1,0 +1,5 @@
+interface:
+  display_name: "Game Project Onboarding"
+  short_description: "Compact game architecture and verification profile"
+policy:
+  allow_implicit_invocation: false

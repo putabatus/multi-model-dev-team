@@ -1,0 +1,20 @@
+{
+  "objective": "",
+  "acceptance": [],
+  "scope": {
+    "read": [],
+    "write": [],
+    "forbidden": []
+  },
+  "profile": {
+    "stack": [],
+    "entry_points": [],
+    "verification_commands": []
+  },
+  "architecture": {
+    "summary": "",
+    "interfaces": [],
+    "constraints": []
+  },
+  "decisions": []
+}

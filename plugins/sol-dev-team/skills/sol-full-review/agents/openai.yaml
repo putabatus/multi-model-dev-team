@@ -1,0 +1,7 @@
+interface:
+  display_name: "Sol Full Review"
+  short_description: "Independent correctness, architecture, and QA gate"
+  brand_color: "#7C3AED"
+  default_prompt: "Use $sol-full-review to independently review this implementation before completion."
+policy:
+  allow_implicit_invocation: true

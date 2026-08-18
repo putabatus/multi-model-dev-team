@@ -1,0 +1,5 @@
+interface:
+  display_name: "Factory Simulation Review"
+  short_description: "Determinism, logistics, conservation, and scale checks"
+policy:
+  allow_implicit_invocation: false

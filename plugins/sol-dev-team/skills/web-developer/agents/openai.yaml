@@ -1,0 +1,7 @@
+interface:
+  display_name: "Web Developer"
+  short_description: "Sol team for frontend, backend, APIs, browser QA"
+  brand_color: "#2563EB"
+  default_prompt: "Use $web-developer to implement and independently review this web task."
+policy:
+  allow_implicit_invocation: true
