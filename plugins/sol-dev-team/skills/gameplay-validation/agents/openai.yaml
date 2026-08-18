@@ -1,0 +1,5 @@
+interface:
+  display_name: "Gameplay Validation"
+  short_description: "Evidence gate for runtime-ready completion"
+policy:
+  allow_implicit_invocation: false

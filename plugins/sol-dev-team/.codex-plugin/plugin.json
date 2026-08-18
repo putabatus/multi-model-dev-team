@@ -1,0 +1,48 @@
+{
+  "name": "sol-dev-team",
+  "version": "1.0.0+codex.20260818185938",
+  "description": "A native Sol-only architect, coder, debugger, and reviewer team for ChatGPT and Codex.",
+  "author": {
+    "name": "putabatus",
+    "email": "putabatus@mail.ru",
+    "url": "https://github.com/putabatus"
+  },
+  "homepage": "https://github.com/putabatus/multi-model-dev-team",
+  "repository": "https://github.com/putabatus/multi-model-dev-team",
+  "license": "MIT",
+  "keywords": [
+    "chatgpt",
+    "codex",
+    "sol",
+    "subagents",
+    "code-review",
+    "godot",
+    "game-development",
+    "web-development",
+    "ui"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Sol Dev Team",
+    "shortDescription": "Native Sol architect, coder, debugger, and reviewer.",
+    "longDescription": "A ChatGPT and Codex-native development team. The main Sol thread owns requirements and architecture, a Sol worker implements, a Sol debugger joins only when evidence requires it, and an independent Sol reviewer gates completion. Compact file-backed task state and persistent agent threads avoid repeatedly sending the full history. Includes routing for Godot and games, UI and interfaces, web applications, and general coding.",
+    "developerName": "putabatus",
+    "websiteURL": "https://github.com/putabatus/multi-model-dev-team",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Architecture",
+      "Code",
+      "Debug",
+      "Review",
+      "Game Development",
+      "Web Development",
+      "UI Development"
+    ],
+    "defaultPrompt": [
+      "Use Sol Dev Team to implement and independently review this task.",
+      "Build this Godot feature with Sol roles and runtime verification.",
+      "Create this interface and verify it in the browser."
+    ],
+    "brandColor": "#10A37F"
+  }
+}

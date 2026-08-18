@@ -1,0 +1,5 @@
+interface:
+  display_name: "Gameplay Task Planner"
+  short_description: "Dependency-ordered gameplay implementation tasks"
+policy:
+  allow_implicit_invocation: false

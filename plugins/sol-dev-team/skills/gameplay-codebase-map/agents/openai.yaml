@@ -1,0 +1,5 @@
+interface:
+  display_name: "Gameplay Codebase Map"
+  short_description: "Focused ownership, state-flow, and dependency map"
+policy:
+  allow_implicit_invocation: false

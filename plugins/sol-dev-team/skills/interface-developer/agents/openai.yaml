@@ -1,0 +1,7 @@
+interface:
+  display_name: "Interface Developer"
+  short_description: "Sol team for UI, UX, accessibility, visual QA"
+  brand_color: "#E85D75"
+  default_prompt: "Use $interface-developer to build and visually review this interface."
+policy:
+  allow_implicit_invocation: true

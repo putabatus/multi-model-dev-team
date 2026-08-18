@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "multi-model-dev-team",
+      "name": "sol-dev-team",
       "source": {
         "source": "local",
-        "path": "./plugins/multi-model-dev-team"
+        "path": "./plugins/sol-dev-team"
       },
       "policy": {
         "installation": "AVAILABLE",

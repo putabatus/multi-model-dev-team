@@ -1,0 +1,14 @@
+{
+  "verdict": "PASS",
+  "review_type": "full",
+  "lanes": {
+    "specification": "PASS",
+    "correctness": "PASS",
+    "architecture": "PASS",
+    "security_and_data": "PASS",
+    "tests_and_evidence": "PASS",
+    "domain": "PASS"
+  },
+  "findings": [],
+  "limitations": []
+}

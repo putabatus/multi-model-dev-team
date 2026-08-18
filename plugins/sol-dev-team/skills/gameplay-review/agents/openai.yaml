@@ -1,0 +1,5 @@
+interface:
+  display_name: "Gameplay Review"
+  short_description: "Specification and runtime-focused gameplay review"
+policy:
+  allow_implicit_invocation: false
